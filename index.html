@@ -2,112 +2,343 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>PetShop Amigo Fiel - Início</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetShop Amigo Fiel - Fase 2</title>
+    <!-- Importando o CSS do Bootstrap 5 (Aula 7/8) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Importando o nosso arquivo CSS separado -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- CABEÇALHO -->
-    <header>
-        <h1>PetShop Amigo Fiel</h1>
-        <p>O melhor cuidado para o seu melhor amigo!</p>
-        <nav>
-            <ul>
-                <li><a href="index.html">Página Inicial</a></li>
-                <li><a href="#produtos">Produtos</a></li>
-                <li><a href="#servicos">Serviços</a></li>
-                <li><a href="#contato">Contato</a></li>
-            </ul>
-        </nav>
+
+    <!-- Barra de Acessibilidade (Aula 10) -->
+    <div class="bg-dark text-white p-2 text-end">
+        <span class="me-2">Acessibilidade:</span>
+        <button type="button" class="btn btn-sm btn-outline-light" onclick="alternarContraste()">Alto Contraste</button>
+        <button type="button" class="btn btn-sm btn-outline-light" onclick="aumentarFonte()">Aumentar Texto (A+)</button>
+    </div>
+
+
+    <!-- CABEÇALHO E MENU DE NAVEGAÇÃO -->
+    <header class="bg-primary text-white p-3">
+        <div class="container">
+            <h1>PetShop Amigo Fiel</h1>
+            <!-- Parágrafo preenchido pelo JavaScript (Função Temporal - Aula 9) -->
+            <p id="saudacao-horario" class="fw-bold mb-2"></p>
+            
+            <nav>
+                <ul class="nav">
+                    <li class="nav-item"><a class="nav-link text-white" href="index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#produtos">Produtos</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#servicos">Serviços</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#cadastro">Cadastro e Agendamento</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <hr>
 
-    <!-- CORPO DA PÁGINA -->
-    <main>
-        <section>
+    <!-- CARROSSEL DE IMAGENS COM BOOTSTRAP (Aula 8) -->
+    <div id="carrosselPetshop" class="carousel slide container mt-4" data-bs-ride="carousel">
+        <div class="carousel-inner rounded">
+            <div class="carousel-item active">
+                <img src="imagens/coleira.png" class="d-block w-100 img-carrossel" alt="Banner promocional mostrando uma coleira ajustável com guia resistente para passeios com cães">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                    <h5>Passeios mais seguros</h5>
+                    <p>Confira nossa linha de acessórios e coleiras reforçadas.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="imagens/racao_caes.png" class="d-block w-100 img-carrossel" alt="Banner mostrando pacote de ração seca premium de 10 quilos para cães adultos">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                    <h5>Alimentação de Qualidade</h5>
+                    <p>Rações selecionadas para cães e gatos de todas as idades.</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="imagens/shampoo.png" class="d-block w-100 img-carrossel" alt="Banner apresentando frasco de shampoo neutro de 500ml para banho de pets com pele sensível">
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                    <h5>Banho, Tosa e Higiene</h5>
+                    <p>Agende online com opção de tele-busca na sua casa.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Botões de avançar e voltar do carrossel -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carrosselPetshop" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carrosselPetshop" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Próximo</span>
+        </button>
+    </div>
+
+
+    <!-- CORPO PRINCIPAL -->
+    <main class="container my-4">
+        <section class="mb-4">
             <h2>Seja bem-vindo ao nosso PetShop!</h2>
-            <p>Aqui você encontra tudo o que seu pet precisa com carinho e qualidade.</p>
+            <p>Aqui você encontra tudo o que seu pet precisa com carinho, qualidade e agora com agendamento online.</p>
         </section>
 
+
         <hr>
+
 
         <!-- SEÇÃO DE PRODUTOS -->
-        <section id="produtos">
-            <h2>Nossos Produtos</h2>
+        <section id="produtos" class="my-4">
+            <h2 class="mb-3">Nossos Produtos</h2>
+
 
             <!-- Categoria 1: Acessórios -->
-            <h3>Acessórios</h3>
-            <div>
-                <h4>Coleira Ajustável com Guia</h4>
-                <p><img src="imagens/coleira.png" alt="Coleira para cães" width="150"></p>
-                <p>Coleira reforçada e confortável para passeios seguros.</p>
-                <p><strong>Valor:</strong> R$ 45,90</p>
+            <h3 class="mt-4 text-primary">Acessórios</h3>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="card p-3 h-100">
+                        <h4>Coleira Ajustável com Guia</h4>
+                        <img src="imagens/coleira.png" alt="Fotografia de uma coleira ajustável com guia reforçada para cães" width="150" class="my-2">
+                        <p>Coleira reforçada e confortável para passeios seguros.</p>
+                        <p><strong>Valor:</strong> R$ 45,90</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card p-3 h-100">
+                        <h4>Cama Acolchoada P</h4>
+                        <img src="imagens/cama.png" alt="Fotografia de uma cama acolchoada macia e lavável tamanho pequeno para animais de estimação" width="150" class="my-2">
+                        <p>Cama macia e lavável para garantir o descanso do seu pet.</p>
+                        <p><strong>Valor:</strong> R$ 89,90</p>
+                    </div>
+                </div>
             </div>
-            <div>
-                <h4>Cama Acolchoada P</h4>
-                <p><img src="imagens/cama.png" alt="Cama para pets" width="150"></p>
-                <p>Cama macia e lavável para garantir o descanso do seu pet.</p>
-                <p><strong>Valor:</strong> R$ 89,90</p>
-            </div>
+
 
             <!-- Categoria 2: Rações Não Perecíveis -->
-            <h3>Rações Não Perecíveis</h3>
-            <div>
-                <h4>Ração Seca Premium Cães Adultos 10kg</h4>
-                <p><img src="imagens/racao_caes.png" alt="Ração para cães" width="150"></p>
-                <p>Alimento completo e balanceado para cães de médio e grande porte.</p>
-                <p><strong>Valor:</strong> R$ 110,00</p>
-            </div>
-            <div>
-                <h4>Ração Seca Gatos Castrados 3kg</h4>
-                <p><img src="imagens/racao_gatos.png" alt="Ração para gatos" width="150"></p>
-                <p>Fórmula especial para controle de peso de gatos castrados.</p>
-                <p><strong>Valor:</strong> R$ 65,00</p>
+            <h3 class="mt-4 text-primary">Rações Não Perecíveis</h3>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="card p-3 h-100">
+                        <h4>Ração Seca Premium Cães Adultos 10kg</h4>
+                        <img src="imagens/racao_caes.png" alt="Fotografia da embalagem de 10 quilos de ração seca premium para cães adultos" width="150" class="my-2">
+                        <p>Alimento completo e balanceado para cães de médio e grande porte.</p>
+                        <p><strong>Valor:</strong> R$ 110,00</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card p-3 h-100">
+                        <h4>Ração Seca Gatos Castrados 3kg</h4>
+                        <img src="imagens/racao_gatos.png" alt="Fotografia da embalagem de 3 quilos de ração seca especial para gatos castrados" width="150" class="my-2">
+                        <p>Fórmula especial para controle de peso de gatos castrados.</p>
+                        <p><strong>Valor:</strong> R$ 65,00</p>
+                    </div>
+                </div>
             </div>
 
+
             <!-- Categoria 3: Higiene e Limpeza -->
-            <h3>Higiene e Limpeza</h3>
-            <div>
-                <h4>Tapete Higiênico Super (30 unidades)</h4>
-                <p><img src="imagens/tapete.png" alt="Tapete higiênico" width="150"></p>
-                <p>Alta absorção com barreiras antivazamento para cães.</p>
-                <p><strong>Valor:</strong> R$ 52,90</p>
-            </div>
-            <div>
-                <h4>Shampoo Neutro Pet 500ml</h4>
-                <p><img src="imagens/shampoo.png" alt="Shampoo pet" width="150"></p>
-                <p>Limpa suavemente sem irritar a pele sensível de cães e gatos.</p>
-                <p><strong>Valor:</strong> R$ 28,50</p>
+            <h3 class="mt-4 text-primary">Higiene e Limpeza</h3>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="card p-3 h-100">
+                        <h4>Tapete Higiênico Super (30 unidades)</h4>
+                        <img src="imagens/tapete.png" alt="Fotografia do pacote contendo 30 unidades de tapete higiênico super absorvente para cães" width="150" class="my-2">
+                        <p>Alta absorção com barreiras antivazamento para cães.</p>
+                        <p><strong>Valor:</strong> R$ 52,90</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card p-3 h-100">
+                        <h4>Shampoo Neutro Pet 500ml</h4>
+                        <img src="imagens/shampoo.png" alt="Fotografia de um frasco de 500 mililitros de shampoo neutro para cães e gatos" width="150" class="my-2">
+                        <p>Limpa suavemente sem irritar a pele sensível de cães e gatos.</p>
+                        <p><strong>Valor:</strong> R$ 28,50</p>
+                    </div>
+                </div>
             </div>
         </section>
 
+
         <hr>
 
+
         <!-- SEÇÃO DE SERVIÇOS -->
-        <section id="servicos">
-            <h2>Nossos Serviços</h2>
-            <div>
-                <h3>Banho e Tosa Completo (Com Tele-busca)</h3>
-                <p>Inclui banho com água morna, tosa na tesoura ou máquina, corte de unhas, limpeza de ouvidos e serviço de tele-busca (leva e traz).</p>
-                <p><strong>Valor:</strong> R$ 80,00</p>
+        <section id="servicos" class="my-4">
+            <h2 class="mb-3">Nossos Serviços</h2>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="card p-3 h-100">
+                        <h3>Banho e Tosa</h3>
+                        <p>Inclui banho com água morna, tosa na tesoura ou máquina, corte de unhas e limpeza de ouvidos. Disponível com tele-busca ou entrega no local.</p>
+                        <p><strong>Valor:</strong> R$ 80,00 (com tele-busca) / R$ 65,00 (sem tele-busca)</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card p-3 h-100">
+                        <h3>Banho Simples</h3>
+                        <p>Banho completo com produtos neutros, secagem, escovação e perfume. Disponível com tele-busca ou entrega no local.</p>
+                        <p><strong>Valor:</strong> R$ 60,00 (com tele-busca) / R$ 45,00 (sem tele-busca)</p>
+                    </div>
+                </div>
             </div>
-            <div>
-                <h3>Banho Simples (Sem Tele-busca)</h3>
-                <p>Serviço realizado presencialmente na loja: banho, secagem, escovação e perfume.</p>
-                <p><strong>Valor:</strong> R$ 45,00</p>
-            </div>
+        </section>
+
+
+        <hr>
+
+
+        <!-- FORMULÁRIO DE CADASTRO E AGENDAMENTO (Aula 6) -->
+        <section id="cadastro" class="my-4">
+            <h2 class="mb-3">Cadastro do Cliente, Pet e Agendamento</h2>
+            <p>Preencha os dados abaixo para cadastrar você, seu pet e agendar um serviço.</p>
+
+
+            <form id="formAgendamento" class="card p-4 bg-light" onsubmit="confirmarAgendamento(event)">
+                
+                <!-- Dados do Cliente -->
+                <h4 class="mb-3">1. Dados do Cliente</h4>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="nomeCliente" class="form-label">Nome Completo *</label>
+                        <input type="text" class="form-control" id="nomeCliente" placeholder="Digite seu nome completo" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="cpfCliente" class="form-label">CPF *</label>
+                        <input type="text" class="form-control" id="cpfCliente" placeholder="000.000.000-00" required>
+                    </div>
+                </div>
+
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="emailCliente" class="form-label">E-mail *</label>
+                        <input type="email" class="form-control" id="emailCliente" placeholder="seuemail@exemplo.com" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="telefoneCliente" class="form-label">Telefone / WhatsApp *</label>
+                        <input type="tel" class="form-control" id="telefoneCliente" placeholder="(51) 99999-9999" required>
+                    </div>
+                </div>
+
+
+                <div class="mb-3">
+                    <label for="enderecoCliente" class="form-label">Endereço Completo *</label>
+                    <input type="text" class="form-control" id="enderecoCliente" placeholder="Rua, número, bairro e cidade" required>
+                </div>
+
+
+                <div class="mb-3">
+                    <label class="form-label d-block">Sexo:</label>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="sexoCliente" id="sexoMasc" value="Masculino">
+                        <label class="form-check-label" for="sexoMasc">Masculino</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="sexoCliente" id="sexoFem" value="Feminino">
+                        <label class="form-check-label" for="sexoFem">Feminino</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="sexoCliente" id="sexoOutro" value="Outro">
+                        <label class="form-check-label" for="sexoOutro">Outro</label>
+                    </div>
+                </div>
+
+
+                <hr>
+
+
+                <!-- Dados do Pet -->
+                <h4 class="mb-3">2. Dados do Pet</h4>
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label for="nomePet" class="form-label">Nome do Pet *</label>
+                        <input type="text" class="form-control" id="nomePet" placeholder="Ex: Rex, Mel..." required>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="racaPet" class="form-label">Raça *</label>
+                        <input type="text" class="form-control" id="racaPet" placeholder="Ex: SRD, Poodle, Persa..." required>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="idadePet" class="form-label">Idade (em anos) *</label>
+                        <input type="number" class="form-control" id="idadePet" min="0" max="30" placeholder="Ex: 3" required>
+                    </div>
+                </div>
+
+
+                <hr>
+
+
+                <!-- Escolha do Serviço e Agendamento -->
+                <h4 class="mb-3">3. Serviço e Agendamento</h4>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="servicoEscolhido" class="form-label">Escolha o Serviço *</label>
+                        <select class="form-select" id="servicoEscolhido" required>
+                            <option value="">Selecione uma opção...</option>
+                            <option value="Banho">Banho</option>
+                            <option value="Tosa">Tosa</option>
+                            <option value="Banho e Tosa">Banho e Tosa</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label d-block">Método de Atendimento *</label>
+                        <div class="form-check form-check-inline mt-2">
+                            <input class="form-check-input" type="radio" name="metodoEntrega" id="teleBusca" value="Tele-busca" required>
+                            <label class="form-check-label" for="teleBusca">Tele-busca (buscamos em casa)</label>
+                        </div>
+                        <div class="form-check form-check-inline mt-2">
+                            <input class="form-check-input" type="radio" name="metodoEntrega" id="entregaLocal" value="Entrega no local" required>
+                            <label class="form-check-label" for="entregaLocal">Entrega do pet no local</label>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="dataAgendamento" class="form-label">Data do Agendamento *</label>
+                        <input type="date" class="form-control" id="dataAgendamento" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="horaAgendamento" class="form-label">Horário Preferido *</label>
+                        <input type="time" class="form-control" id="horaAgendamento" required>
+                    </div>
+                </div>
+
+
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="aceiteTermos" required>
+                    <label class="form-check-label" for="aceiteTermos">
+                        Confirmo que as informações preenchidas estão corretas. *
+                    </label>
+                </div>
+
+
+                <button type="submit" class="btn btn-success">Finalizar Cadastro e Agendar</button>
+            </form>
+
+
+            <!-- Mensagem de confirmação exibida via JavaScript -->
+            <div id="mensagemConfirmacao" class="alert alert-success mt-3 d-none" role="alert"></div>
         </section>
     </main>
 
-    <hr>
 
     <!-- RODAPÉ -->
-    <footer id="contato">
-        <p>&copy; 2026 PetShop Amigo Fiel. Todos os direitos reservados.</p>
-        <p>Desenvolvido por Eduardo Santos Knoop</p>
-        <p>Endereço: Rua dos Pets, 123 - Gravataí / RS</p>
-        <p>Contato: (51) 99999-9999 | E-mail: contato@amigofiel.com</p>
+    <footer id="contato" class="bg-dark text-white p-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2026 PetShop Amigo Fiel. Todos os direitos reservados.</p>
+            <p>Desenvolvido por Eduardo Santos Knoop</p>
+            <p>Endereço: Rua dos Pets, 123 - Gravataí / RS</p>
+            <p>Contato: (51) 99999-9999 | E-mail: contato@amigofiel.com</p>
+        </div>
     </footer>
 
+
+    <!-- Importando o JavaScript do Bootstrap 5 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Importando o nosso arquivo JavaScript separado -->
+    <script src="script.js"></script>
 </body>
 </html>
